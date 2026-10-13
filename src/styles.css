@@ -11,7 +11,7 @@
 
 
 /* =========================================
-   THEME — TAILWIND CSS V4
+   THEME — TAILWIND CSS V4 (LIGHT MODE: BIRU & EMAS)
 ========================================= */
 
 @theme {
@@ -20,14 +20,17 @@
   --font-jakarta: "Plus Jakarta Sans", sans-serif;
   --font-inter: "Inter", sans-serif;
 
-  /* Brand */
-  --color-primary: #0a2540;
-  --color-primary-hover: #12395f;
-  --color-primary-active: #061a2d;
+  /* Brand (Utama: Biru Terang, Sekunder: Emas) */
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #1e40af;
+  --color-primary-active: #172554;
 
-  --color-accent: #3a7bd5;
-  --color-accent-hover: #2f6fc5;
-  --color-accent-light: #e8f1fc;
+  --color-accent: #2563eb;          /* Biru Utama */
+  --color-accent-hover: #1d4ed8;
+  --color-accent-light: #eff6ff;
+  
+  --color-secondary: #d97706;       /* Emas / Amber */
+  --color-secondary-light: #fef3c7;
 
   /* Background */
   --color-background: #f8fafc;
@@ -67,7 +70,7 @@
 
   /* Shadows */
   --shadow-card: 0 1px 3px rgb(15 23 42 / 5%);
-  --shadow-card-hover: 0 10px 30px rgb(15 23 42 / 10%);
+  --shadow-card-hover: 0 10px 30px rgb(37 99 235 / 10%);
   --shadow-panel: 0 20px 50px rgb(15 23 42 / 12%);
 
   /* Radius */
@@ -80,36 +83,39 @@
 }
 
 /* =========================================
-   DARK MODE
+   DARK MODE (MIDNIGHT & MAGENTA)
 ========================================= */
 
 .dark {
   color-scheme: dark;
 
-  /* Brand */
-  --color-accent: #5b9bea;
-  --color-accent-hover: #76acf0;
-  --color-accent-light: #172b46;
+  /* Brand (Utama: Magenta/Fuchsia yang menyala, Sekunder: Biru Lembut) */
+  --color-accent: #ec4899;          /* Magenta Utama */
+  --color-accent-hover: #f472b6;
+  --color-accent-light: #3f162d;    /* Background lembut bernuansa magenta */
+  
+  --color-secondary: #fbbf24;       /* Aksen Emas Pendukung di Dark Mode */
+  --color-secondary-light: #29200b;
 
-  /* Background */
-  --color-background: #0f172a;
-  --color-background-soft: #111c2f;
-  --color-background-muted: #1e293b;
+  /* Background (Midnight) */
+  --color-background: #0b0f19;
+  --color-background-soft: #111827;
+  --color-background-muted: #1f2937;
 
   /* Surface */
-  --color-surface: #162235;
-  --color-surface-hover: #1c2b40;
+  --color-surface: #131d31;
+  --color-surface-hover: #1a263f;
 
   /* Text */
   --color-foreground: #f8fafc;
   --color-foreground-secondary: #e2e8f0;
   --color-muted: #94a3b8;
   --color-subtle: #64748b;
-  --color-inverse: #0f172a;
+  --color-inverse: #0b0f19;
 
   /* Border */
-  --color-border: #26364a;
-  --color-border-strong: #475569;
+  --color-border: #1f293d;
+  --color-border-strong: #374151;
 
   /* Status */
   --color-success: #4ade80;
@@ -125,23 +131,52 @@
   --color-info-light: #123247;
 
   /* Gallery */
-  --color-gallery-background: #0b1422;
+  --color-gallery-background: #070a12;
 
   /* Shadows */
-  --shadow-card: 0 1px 3px rgb(0 0 0 / 20%);
-  --shadow-card-hover: 0 10px 30px rgb(0 0 0 / 30%);
-  --shadow-panel: 0 20px 50px rgb(0 0 0 / 40%);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 30%);
+  --shadow-card-hover: 0 10px 30px rgb(236 72 153 / 15%);
+  --shadow-panel: 0 20px 50px rgb(0 0 0 / 60%);
 
   /* Floating gallery */
-  --gallery-card-surface: rgb(255 255 255 / 6%);
-  --gallery-card-drop-shadow: 0 10px 15px rgb(0 0 0 / 35%);
-  --gallery-card-drop-shadow-active: 0 30px 40px rgb(0 0 0 / 55%);
+  --gallery-card-surface: rgb(255 255 255 / 5%);
+  --gallery-card-drop-shadow: 0 10px 15px rgb(0 0 0 / 45%);
+  --gallery-card-drop-shadow-active: 0 30px 40px rgb(0 0 0 / 70%);
 
   /* Selection */
-  --selection-background: #5b9bea;
-  --selection-foreground: #0f172a;
+  --selection-background: #ec4899;
+  --selection-foreground: #ffffff;
 }
 
+/* =========================================
+   CUSTOM SCROLLBAR (Modern & Minimalist)
+========================================= */
+
+/* Untuk browser berbasis Webkit (Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+  width: 8px;   /* Lebar vertical scrollbar */
+  height: 8px;  /* Tinggi horizontal scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background); /* Warna jalur scrollbar */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong); /* Warna batang scrollbar default */
+  border-radius: 9999px; /* Membuat ujungnya bulat penuh (pill) */
+  border: 2px solid var(--color-background); /* Efek padding transparan di sekitar thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent); /* Warna batang berubah menjadi warna aksen saat di-hover */
+}
+
+/* Untuk Firefox */
+* {
+  scrollbar-width: thin; /* Pilihan: 'auto' atau 'thin' */
+  scrollbar-color: var(--color-border-strong) var(--color-background); /* [thumb-color] [track-color] */
+}
 
 /* =========================================
    GLOBAL
@@ -220,5 +255,133 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   INFINITE PROJECT CAROUSEL
+========================================= */
+
+.project-marquee {
+  --project-gap: 24px;
+
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+
+  animation: project-marquee-scroll 60s linear infinite;
+
+  will-change: transform;
+}
+
+.project-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: var(--project-gap);
+
+  /* Spacing yang menghubungkan dua kelompok */
+  padding-right: var(--project-gap);
+}
+
+.project-marquee-item {
+  flex: 0 0 auto;
+  width: calc((100vw - 72px) / 4);
+  min-width: 0;
+}
+
+/* Geser sejauh satu kelompok kartu.
+   Kelompok kedua identik dengan kelompok pertama. */
+@keyframes project-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Pause otomatis saat hover atau keyboard focus */
+.project-marquee:hover .project-marquee-track,
+.project-marquee:focus-within .project-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Pause saat halaman detail proyek dibuka */
+.projects-modal-open .project-marquee-track {
+  animation-play-state: paused !important;
+}
+
+/* Satu proyek saja: tidak perlu animasi */
+.project-marquee-track--static {
+  width: 100%;
+  animation: none;
+  transform: none;
+}
+
+.project-marquee-track--static .project-marquee-group {
+  width: 100%;
+  justify-content: center;
+}
+
+.project-marquee-track--static .project-marquee-item {
+  width: min(80vw, 760px);
+}
+
+/* Tablet: sekitar dua kartu */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .project-marquee {
+    --project-gap: 20px;
+  }
+
+  .project-marquee-item {
+    width: calc((100vw - 20px) / 2);
+  }
+}
+
+/* Mobile: satu kartu dengan preview berikutnya */
+@media (max-width: 639px) {
+  .project-marquee {
+    --project-gap: 16px;
+  }
+
+  .project-marquee-item {
+    width: 82vw;
+  }
+
+  .project-marquee-track {
+    animation-duration: 45s;
+  }
+}
+
+/* Aksesibilitas: nonaktifkan gerakan otomatis */
+@media (prefers-reduced-motion: reduce) {
+  .project-marquee {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  .project-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: max-content;
+    will-change: auto;
+  }
+
+  .project-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .project-marquee-item {
+    scroll-snap-align: start;
   }
 }

@@ -14,9 +14,9 @@ export function HeroSection() {
           cardWidth={220}
           cardHeight={280}
           rounded={18}
-          speed={22}
+          speed={60}
           reach={260}
-          fade={35}
+          fade={40}
           interactive={false}
           style={{
             position: "absolute",

@@ -55,7 +55,6 @@ export function ServicesAndProcessSection() {
       className="bg-surface py-24 transition-colors duration-300 sm:py-28 lg:py-32"
     >
       <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10">
-
         {/* Header Section */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
@@ -76,15 +75,16 @@ export function ServicesAndProcessSection() {
           </Link>
         </div>
 
-        {/* Services Grid (Di atas) */}
+        {/* Services Grid */}
         <div className="mt-14">
           <div className="mb-2 flex items-center justify-between border-b-[0.5px] border-border pb-4">
-
+            {/* Section label jika diperlukan */}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => {
               const Icon = service.icon
+
               return (
                 <motion.div
                   key={service.number}
@@ -95,16 +95,20 @@ export function ServicesAndProcessSection() {
                   className={[
                     'group relative flex flex-col justify-between p-6 sm:p-8',
                     'border-b-[0.5px] border-border',
-                    // Background default background-soft, hover putih di light mode / surface-hover di dark mode
-                    'bg-white transition-all duration-300 hover:bg-background-soft dark:hover:bg-surface-hover',
+                    'bg-surface  transition-colors duration-300',
+                    'hover:bg-surface-hover',
                     index < 3 ? 'lg:border-r-[0.5px] lg:border-border' : '',
-                    index % 2 === 0 ? 'sm:border-r-[0.5px] sm:border-border lg:border-r-[0.5px]' : 'sm:border-r-0',
+                    index % 2 === 0
+                      ? 'sm:border-r-[0.5px] sm:border-border lg:border-r-[0.5px]'
+                      : 'sm:border-r-0',
                   ].join(' ')}
                 >
+                  {/* Number and icon */}
                   <div className="flex items-center justify-between">
                     <span className="font-inter text-[10px] font-semibold tracking-[0.16em] text-muted">
                       /{service.number}
                     </span>
+
                     <Icon
                       size={20}
                       weight="regular"
@@ -113,15 +117,18 @@ export function ServicesAndProcessSection() {
                     />
                   </div>
 
+                  {/* Service information */}
                   <div className="mt-12">
                     <h3 className="font-jakarta text-lg font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent">
                       {service.title}
                     </h3>
+
                     <p className="mt-2 font-inter text-xs leading-relaxed text-muted">
                       {service.description}
                     </p>
                   </div>
 
+                  {/* Bottom indicator */}
                   <div className="mt-8 h-px w-full bg-border transition-colors duration-300 group-hover:bg-accent" />
                 </motion.div>
               )
@@ -131,7 +138,6 @@ export function ServicesAndProcessSection() {
 
         {/* Workflow Timeline Section (Di bawah, dengan animasi berjalan otomatis dari kiri ke kanan) */}
         <div className="mt-16 overflow-hidden">
-
           {/* Marquee / Auto-scrolling horizontal workflow track */}
           <div className="relative flex w-full overflow-hidden py-4">
             {/* Gradient mask di sisi kiri dan kanan agar transisi mulus */}
@@ -172,7 +178,6 @@ export function ServicesAndProcessSection() {
             </motion.div>
           </div>
         </div>
-
       </div>
     </section>
   )

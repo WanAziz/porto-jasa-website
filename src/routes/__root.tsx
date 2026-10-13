@@ -1,52 +1,81 @@
+import { type ReactNode } from 'react'
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import appCss from '../styles.css?url'
+import { SiteNavbar } from '../components/layout/site-navbar'
+import { SiteFooter } from '../components/layout/site-footer'
+
+type Theme = 'light' | 'dark'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
+      { charSet: 'utf-8' },
       {
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'XXX — Website Design & Development',
       },
-    ],
-    links: [
       {
-        rel: 'stylesheet',
-        href: appCss,
+        name: 'description',
+        content:
+          'Layanan UI/UX design, website development, dan landing page untuk kebutuhan bisnis.',
+      },
+      {
+        name: 'theme-color',
+        content: '#f8fafc',
       },
     ],
+    links: [{ rel: 'stylesheet', href: appCss }],
   }),
   shellComponent: RootDocument,
 })
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <HeadContent />
-      </head>
-      <body>
-        {children}
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
+
+        {/* Atur tema sebelum halaman tampil */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const saved = localStorage.getItem('theme');
+                const preferredDark = window.matchMedia(
+                  '(prefers-color-scheme: dark)'
+                ).matches;
+
+                const theme =
+                  saved === 'light' || saved === 'dark'
+                    ? saved
+                    : preferredDark
+                      ? 'dark'
+                      : 'light';
+
+                document.documentElement.classList.toggle(
+                  'dark',
+                  theme === 'dark'
+                );
+
+                document.documentElement.style.colorScheme = theme;
+              } catch {}
+            `,
           }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
         />
+      </head>
+
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased transition-colors duration-300">
+        <div id="top" className="flex min-h-screen flex-col">
+          <SiteNavbar />
+
+          <main className="min-w-0 flex-1">{children}</main>
+
+          <SiteFooter />
+        </div>          
         <Scripts />
       </body>
     </html>
