@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CobaRouteImport } from './routes/coba'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const CobaRoute = CobaRouteImport.update({
   id: '/coba',
   path: '/coba',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -44,6 +50,7 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/coba': typeof CobaRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/coba': typeof CobaRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/coba': typeof CobaRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/coba' | '/projects' | '/services' | '/projects/$slug'
+  fullPaths:
+    '/' | '/coba' | '/contact' | '/projects' | '/services' | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/coba' | '/projects' | '/services' | '/projects/$slug'
-  id: '__root__' | '/' | '/coba' | '/projects' | '/services' | '/projects/$slug'
+  to: '/' | '/coba' | '/contact' | '/projects' | '/services' | '/projects/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/coba'
+    | '/contact'
+    | '/projects'
+    | '/services'
+    | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CobaRoute: typeof CobaRoute
+  ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRoute
 }
@@ -92,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/coba'
       fullPath: '/coba'
       preLoaderRoute: typeof CobaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -133,6 +158,7 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CobaRoute: CobaRoute,
+  ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRoute,
 }

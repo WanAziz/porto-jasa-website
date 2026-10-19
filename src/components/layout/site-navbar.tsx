@@ -48,7 +48,7 @@ export function SiteNavbar() {
 
         {/* Services Link (Mengarah ke section ID di halaman utama) */}
         <Link
-          to="/"
+          to="/services"
           hash="services"
           aria-label="Services"
           title="Services"
@@ -71,7 +71,7 @@ export function SiteNavbar() {
 
         {/* Contact Link */}
         <Link
-          to="/"
+          to="/contact"
           hash="contact"
           aria-label="Contact"
           title="Contact"

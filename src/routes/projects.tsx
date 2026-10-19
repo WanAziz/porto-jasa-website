@@ -41,7 +41,7 @@ function ProjectsPage() {
   }
 
   return (
-    <LayoutGroup id="projects-gallery">
+    <LayoutGroup id="projects-gallery"> 
       <div
         className={[
           'min-h-screen bg-background text-foreground',
