@@ -1,32 +1,32 @@
-import CellField from '#/components/ui/cell-field'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { ServicesHero } from '@/sections/services/services-hero'
+import { ServicesGrid } from '@/sections/services/services-grid'
+import { TechnologyStack } from '@/sections/services/technology-stack'
+import { WorkProcess } from '@/sections/services/work-process'
+
 export const Route = createFileRoute('/services')({
-  component: RouteComponent,
+  component: ServicesPage,
+
+  head: () => ({
+    meta: [
+      { title: 'Services — Website Design & Development' },
+      {
+        name: 'description',
+        content:
+          'Layanan desain website, frontend development, slicing Figma, optimasi responsif, dan pengembangan aplikasi web.',
+      },
+    ],
+  }),
 })
 
-function RouteComponent() {
+function ServicesPage() {
   return (
-    <div>
-      <CellField
-        background="transparent"
-        colorA="var(--color-accent)"
-        colorB="var(--color-foreground-secondary)"
-        cells={14}
-        count={8}
-        size={10}
-        edge={13}
-        speed={10}
-        followPointer={false}
-        strength={12}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          opacity: 0.9,
-        }}
-      />
-    </div>
+    <main className="overflow-hidden bg-background text-foreground transition-colors duration-300">
+      <ServicesHero />
+      <ServicesGrid />
+      <TechnologyStack />
+      <WorkProcess />
+    </main>
   )
 }

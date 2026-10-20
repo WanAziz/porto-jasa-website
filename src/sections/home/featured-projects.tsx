@@ -1,7 +1,7 @@
 
 import { Link } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
-import { SectionHeading } from '../../components/shared/section-heading'
+import { SectionHeading } from '@/components/shared/section-heading'
 
 const projects = [
   {
