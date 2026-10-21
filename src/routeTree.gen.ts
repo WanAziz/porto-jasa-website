@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CobaRouteImport } from './routes/coba'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as JokiRouteImport } from './routes/joki'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
@@ -21,14 +21,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CobaRoute = CobaRouteImport.update({
-  id: '/coba',
-  path: '/coba',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JokiRoute = JokiRouteImport.update({
+  id: '/joki',
+  path: '/joki',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -49,16 +49,16 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/coba': typeof CobaRoute
   '/contact': typeof ContactRoute
+  '/joki': typeof JokiRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/coba': typeof CobaRoute
   '/contact': typeof ContactRoute
+  '/joki': typeof JokiRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -66,8 +66,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/coba': typeof CobaRoute
   '/contact': typeof ContactRoute
+  '/joki': typeof JokiRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -75,14 +75,14 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/coba' | '/contact' | '/projects' | '/services' | '/projects/$slug'
+    '/' | '/contact' | '/joki' | '/projects' | '/services' | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/coba' | '/contact' | '/projects' | '/services' | '/projects/$slug'
+  to: '/' | '/contact' | '/joki' | '/projects' | '/services' | '/projects/$slug'
   id:
     | '__root__'
     | '/'
-    | '/coba'
     | '/contact'
+    | '/joki'
     | '/projects'
     | '/services'
     | '/projects/$slug'
@@ -90,8 +90,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CobaRoute: typeof CobaRoute
   ContactRoute: typeof ContactRoute
+  JokiRoute: typeof JokiRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRoute
 }
@@ -105,18 +105,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/coba': {
-      id: '/coba'
-      path: '/coba'
-      fullPath: '/coba'
-      preLoaderRoute: typeof CobaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/joki': {
+      id: '/joki'
+      path: '/joki'
+      fullPath: '/joki'
+      preLoaderRoute: typeof JokiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -157,8 +157,8 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CobaRoute: CobaRoute,
   ContactRoute: ContactRoute,
+  JokiRoute: JokiRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRoute,
 }

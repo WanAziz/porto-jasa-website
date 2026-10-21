@@ -23,10 +23,6 @@ export function WorkProcess() {
             <br />
             <span className="text-muted">Clear results.</span>
           </h2>
-
-          <p className="max-w-sm font-inter text-sm leading-7 text-muted sm:pb-1">
-            Empat langkah terarah dari ide awal hingga website siap digunakan.
-          </p>
         </div>
 
         {/* Desktop timeline */}
@@ -79,7 +75,7 @@ export function WorkProcess() {
                       transition={{ duration: 0.2 }}
                       className="relative z-20 flex size-12 items-center justify-center border "
                     >
-                      <div className="bg-surface">
+                      <div className="bg-surface w-full h-full flex justify-center items-center">
                         <Icon
                           size={22}
                           weight={isActive ? 'bold' : 'regular'}
@@ -177,7 +173,7 @@ export function WorkProcess() {
                           : 'var(--color-muted)',
                       }}
                       transition={{ duration: 0.2 }}
-                      className="relative z-20 flex size-10 items-center justify-center border bg-red-500"
+                      className="relative z-20 flex size-10 items-center justify-center border bg-surface"
                     >
                       <Icon
                         size={19}

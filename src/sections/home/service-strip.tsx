@@ -7,8 +7,8 @@ const capabilities = [
 
 export function ServiceStrip() {
   return (
-    <section aria-label="Services overview" className="border-y border-border bg-surface">
-      <div className="mx-auto grid w-full max-w-content grid-cols-2 px-5 sm:px-8 md:grid-cols-4 lg:px-10">
+    <section aria-label="Services overview" className="border-y border-border bg-surface ">
+      <div className="mx-auto grid w-full max-w-content grid-cols-2 px-5 sm:px-8 md:grid-cols-4 lg:px-10 ">
         {capabilities.map((item, index) => (
           <div
             key={item}

@@ -70,7 +70,7 @@ export function ServicesGrid() {
                       <Check
                         size={15}
                         weight="bold"
-                        className="mt-0.5 shrink-0 text-accent"
+                        className="mt-0.5 shrink-0 text-primary hover:text-surface"
                         aria-hidden="true"
                       />
                       <span>{feature}</span>
@@ -85,14 +85,12 @@ export function ServicesGrid() {
                       Discuss your needs
                     </span>
 
-                    <Link
-                      to="/contact"
-                      search={{ service: service.title }}
+                    <button
                       aria-label={`Konsultasi ${service.title}`}
                       className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white"
                     >
                       <ArrowUpRight size={19} aria-hidden="true" />
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </motion.article>

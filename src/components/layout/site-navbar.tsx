@@ -72,7 +72,6 @@ export function SiteNavbar() {
         {/* Contact Link */}
         <Link
           to="/contact"
-          hash="contact"
           aria-label="Contact"
           title="Contact"
           className={itemClass}

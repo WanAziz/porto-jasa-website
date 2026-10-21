@@ -148,6 +148,26 @@
   --selection-foreground: #ffffff;
 }
 
+
+/* Contact hero image switching */
+.contact-hero-light {
+  display: block;
+}
+
+.contact-hero-dark {
+  display: none;
+}
+
+/* Dark mode is activated by the .dark class */
+.dark .contact-hero-light {
+  display: none;
+}
+
+.dark .contact-hero-dark {
+  display: block;
+}
+
+
 /* =========================================
    CUSTOM SCROLLBAR (Modern & Minimalist)
 ========================================= */

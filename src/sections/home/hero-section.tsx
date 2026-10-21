@@ -43,7 +43,7 @@ export function HeroSection() {
         </h1>
 
         {/* Description */}
-        <p className="mt-7 max-w-2xl font-inter text-sm leading-7 text-foreground-secondary sm:text-base sm:leading-8 md:text-lg">
+        <p className="mt-7 max-w-2xl font-inter text-sm leading-7 text-foreground-secondary sm:text-base sm:leading-8 md:text-lg hidden md:block">
           I design and develop thoughtful digital experiences that
           combine purposeful design, smooth interactions, and
           technology to help brands grow online.

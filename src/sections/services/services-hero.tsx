@@ -19,8 +19,6 @@ export function ServicesHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
         >
-          <SectionLabel>Services / What I Do</SectionLabel>
-
           <div className="mt-7 grid gap-7 md:grid-cols-[1.2fr_0.8fr] md:items-end">
             <h1 className="max-w-4xl font-jakarta text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl md:text-6xl lg:text-7xl">
               Turning ideas into{' '}
@@ -30,7 +28,7 @@ export function ServicesHero() {
             </h1>
 
             <div className="max-w-md md:justify-self-end">
-              <p className="font-inter text-sm leading-7 text-muted sm:text-base">
+              <p className="font-inter text-sm leading-7 text-muted sm:text-base hidden md:block">
                 Solusi desain dan pengembangan website untuk
                 membantu mewujudkan ide menjadi pengalaman digital
                 yang fungsional, responsif, dan mudah digunakan.
