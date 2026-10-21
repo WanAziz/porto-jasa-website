@@ -1,11 +1,14 @@
 import { type ReactNode } from 'react'
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Scripts,
+  createRootRoute,
+  useRouterState,
+} from '@tanstack/react-router'
 
 import appCss from '../styles.css?url'
 import { SiteNavbar } from '../components/layout/site-navbar'
 import { SiteFooter } from '../components/layout/site-footer'
-
-type Theme = 'light' | 'dark'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -39,7 +42,6 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
 
-        {/* Atur tema sebelum halaman tampil */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -70,14 +72,31 @@ function RootDocument({ children }: { children: ReactNode }) {
 
       <body className="min-h-screen bg-background font-sans text-foreground antialiased transition-colors duration-300">
         <div id="top" className="flex min-h-screen flex-col">
-          <SiteNavbar />
+          <RootLayout>{children}</RootLayout>
+        </div>
 
-          <main className="min-w-0 flex-1">{children}</main>
-
-          <SiteFooter />
-        </div>          
         <Scripts />
       </body>
     </html>
+  )
+}
+
+function RootLayout({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  })
+
+  const isJokiPage = pathname === '/joki'
+
+  if (isJokiPage) {
+    return <main className="min-w-0 flex-1">{children}</main>
+  }
+
+  return (
+    <>
+      <SiteNavbar />
+      <main className="min-w-0 flex-1">{children}</main>
+      <SiteFooter />
+    </>
   )
 }
