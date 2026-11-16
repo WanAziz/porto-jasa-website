@@ -14,10 +14,8 @@ export function ContactMethods() {
           const Icon = card.icon
 
           return (
-            <motion.a
+            <motion.div
               key={card.title}
-              href={card.href}
-              target={card.external ? '_blank' : undefined}
               rel={card.external ? 'noreferrer' : undefined}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -50,7 +48,7 @@ export function ContactMethods() {
                   {card.description}
                 </p>
               </div>
-            </motion.a>
+            </motion.div>
           )
         })}
       </div>
