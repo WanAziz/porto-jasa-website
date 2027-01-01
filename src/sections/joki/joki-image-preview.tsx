@@ -81,9 +81,6 @@ export function JokiImagePreview({
                 <h2 className="mt-1 font-jakarta text-xl font-semibold sm:text-2xl">
                   {item.title}
                 </h2>
-                <p className="mt-1 text-xs text-white/60">
-                  {item.subtitle}
-                </p>
               </div>
 
               <p className="text-xs text-white/50">

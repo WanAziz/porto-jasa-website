@@ -10,7 +10,6 @@ const AUTOPLAY_DELAY = 4500
 export function JokiFeatures() {
   const [activeFeature, setActiveFeature] = useState(0)
 
-  // Autoplay dimulai ulang setiap kali activeFeature berubah.
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       setActiveFeature((current) => (current + 1) % features.length)
@@ -19,7 +18,6 @@ export function JokiFeatures() {
     return () => window.clearTimeout(timeout)
   }, [activeFeature])
 
-  // Klik fitur juga langsung mengganti state.
   const handleFeatureChange = (index: number) => {
     setActiveFeature(index)
   }
@@ -28,36 +26,33 @@ export function JokiFeatures() {
 
   return (
     <section
-      aria-label="Creative collection highlights"
-      className="bg-[#f5f0e3] py-14 sm:py-20 lg:py-24"
+      aria-label="Layanan pengerjaan tugas"
+      className="bg-[#f5f0e3] py-14 lg:py-24"
+      id="layanan"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section heading */}
+              {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease }}
-          className="mb-10 flex flex-col justify-between gap-4 sm:mb-14 sm:flex-row sm:items-end"
+          className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col justify-center items-center gap-4 sm:mb-9 lg:mb-14 sm:flex-row"
         >
           <div>
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9a7826] sm:text-xs">
-              Discover the possibilities
+              Our Services
             </p>
 
             <h2 className="max-w-xl font-jakarta text-3xl font-semibold tracking-[-0.05em] sm:text-4xl md:text-5xl">
-              More than just inspiration.
+              One place for all your tasks.
             </h2>
           </div>
-
-          <p className="max-w-sm text-sm leading-7 text-[#777568]">
-            Empat cara untuk menjelajahi ide dan menemukan
-            arah kreatif yang tepat.
-          </p>
         </motion.div>
+        
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex lg:flex-col">
 
-        {/* Feature selector */}
-        <div className="grid grid-cols-1 gap-px bg-[#e6dcc4] sm:grid-cols-2 lg:grid-cols-4">
+        {/* FEATURE SELECTOR */}
+        <div className="grid grid-cols-1 gap-px bg-[#e6dcc4] lg:grid-cols-4">
           {features.map((feature, index) => {
             const isActive = activeFeature === index
 
@@ -78,29 +73,31 @@ export function JokiFeatures() {
                   ease,
                 }}
                 className={[
-                  'group relative min-h-[170px] overflow-hidden bg-[#f5f0e3] p-6 text-left transition-colors duration-300 sm:min-h-[190px] sm:p-7',
+                  'group relative min-h-[76px] overflow-hidden bg-[#f5f0e3] px-5 py-4 text-left transition-colors duration-300',
+                  'sm:flex sm:min-h-[100px] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5',
+                  'lg:min-h-[190px] lg:flex-col lg:items-stretch lg:justify-start lg:p-7',
                   isActive ? 'bg-[#eae0c8]' : 'hover:bg-[#efe7d5]',
                 ].join(' ')}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-inter text-xs font-medium tracking-[0.15em] text-[#a98a3e]">
+                {/* MOBILE: NUMBER ONLY */}
+                <div className="flex items-center sm:gap-4 relative -left-4 sm:left-0  lg:justify-between">
+                  <span className="font-inter text-sm font-medium tracking-[0.15em] text-[#a98a3e] sm:text-xs">
                     {feature.number}
                   </span>
 
-                  <CaretDown
-                    size={17}
-                    className={[
-                      'text-[#9a7826] transition-transform duration-300',
-                      isActive ? 'rotate-180' : '',
-                    ].join(' ')}
-                  />
+                  {/* TABLET: FEATURE LABEL */}
+                  <h3 className="hidden font-jakarta text-sm font-semibold tracking-tight text-[#51472f] sm:block lg:hidden">
+                    {feature.label}
+                  </h3>
                 </div>
 
-                <h3 className="mt-9 font-jakarta text-base font-semibold tracking-tight text-[#51472f] sm:text-lg">
+                {/* DESKTOP: FEATURE LABEL */}
+                <h3 className="mt-9 hidden font-jakarta text-base font-semibold tracking-tight text-[#51472f] lg:block lg:text-lg">
                   {feature.label}
                 </h3>
 
-                <div className="mt-3 flex items-center gap-2">
+                {/* DESKTOP: STATUS */}
+                <div className="mt-3 hidden items-center gap-2 lg:flex">
                   <span
                     className={[
                       'h-1 transition-all duration-300',
@@ -109,11 +106,11 @@ export function JokiFeatures() {
                   />
 
                   <span className="text-[10px] uppercase tracking-[0.12em] text-[#8b8067]">
-                    {isActive ? 'Now exploring' : 'Discover more'}
+                    {isActive ? 'Selected service' : 'Explore service'}
                   </span>
                 </div>
 
-                {/* Progress di-reset saat fitur aktif berubah */}
+                {/* PROGRESS BAR */}
                 {isActive && (
                   <motion.span
                     key={`progress-${feature.id}`}
@@ -131,7 +128,7 @@ export function JokiFeatures() {
           })}
         </div>
 
-        {/* Feature detail */}
+        {/* FEATURE DETAIL */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentFeature.id}
@@ -158,7 +155,7 @@ export function JokiFeatures() {
 
             <div className="lg:col-span-5">
               <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9a7826]">
-                What you can explore
+                Layanan yang tersedia
               </p>
 
               <div className="divide-y divide-[#eee6d6]">
@@ -179,38 +176,28 @@ export function JokiFeatures() {
                   </div>
                 ))}
               </div>
-
-              <p className="mt-5 text-[10px] leading-5 text-[#9a9382]">
-                FEATURE {String(activeFeature + 1).padStart(2, '0')} /{' '}
-                {String(features.length).padStart(2, '0')} · AUTO EXPLORATION
-              </p>
             </div>
           </motion.div>
         </AnimatePresence>
-
-        {/* Navigation indicators */}
-        <div className="mt-7 flex items-center justify-between gap-4">
-          <p className="text-xs text-[#8b8067]">
-            Explore at your own pace.
-          </p>
-
-          <div className="flex gap-2">
-            {features.map((feature, index) => (
-              <button
-                key={feature.id}
-                type="button"
-                aria-label={`Tampilkan fitur ${feature.label}`}
-                aria-pressed={activeFeature === index}
-                onClick={() => handleFeatureChange(index)}
-                className={[
-                  'h-1.5 transition-all duration-300',
-                  activeFeature === index
-                    ? 'w-9 bg-[#a98a3e]'
-                    : 'w-3 bg-[#d7c9a9] hover:bg-[#bba66f]',
-                ].join(' ')}
-              />
-            ))}
-          </div>
+      </div>
+      {/* BOTTOM NAVIGATION INDICATORS */}
+      <div className="mt-7 flex  items-center justify-center gap-4">
+        <div className="flex gap-2">
+          {features.map((feature, index) => (
+            <button
+              key={feature.id}
+              type="button"
+              aria-label={`Tampilkan layanan ${feature.label}`}
+              aria-pressed={activeFeature === index}
+              onClick={() => handleFeatureChange(index)}
+              className={[
+                'h-1.5 transition-all duration-300',
+                activeFeature === index
+                  ? 'w-9 bg-[#a98a3e]'
+                  : 'w-3 bg-[#d7c9a9] hover:bg-[#bba66f]',
+              ].join(' ')}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -1,22 +1,8 @@
-export const categories = [
-  'Semua',
-  'Website',
-  'UI/UX',
-  'Branding',
-  'Poster',
-  'Ilustrasi',
-] as const
-
-export type Category = (typeof categories)[number]
-export type GalleryCategory = Exclude<Category, 'Semua'>
-
 export interface GalleryItem {
   id: number
   title: string
-  subtitle: string
-  category: GalleryCategory
+  category: string
   image: string
-  ratio: string
 }
 
 export interface Feature {
@@ -28,3 +14,5 @@ export interface Feature {
   description: string
   points: string[]
 }
+
+export type Category = string

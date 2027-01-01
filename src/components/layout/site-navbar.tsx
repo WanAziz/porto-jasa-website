@@ -49,7 +49,6 @@ export function SiteNavbar() {
         {/* Services Link (Mengarah ke section ID di halaman utama) */}
         <Link
           to="/services"
-          hash="services"
           aria-label="Services"
           title="Services"
           className={itemClass}
